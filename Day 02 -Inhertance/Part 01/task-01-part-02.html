@@ -27,7 +27,7 @@
       };
 
       Shape.prototype.toString = function () {
-        return "Color:" + this.Color;
+        return "Shape Color:" + this.Color;
       };
 
       function Rect(_color, _width, _height) {
@@ -99,9 +99,9 @@
         new Square("Yellow", 4),
       ];
 
-      for (var s of shapes) {
-        console.log(s.toString());
-        console.log("Area:", s.CalcArea());
+      for (var i = 0; i < shapes.length; i++) {
+        console.log(shapes[i].toString());
+        console.log("Area:", shapes[i].CalcArea());
       }
     </script>
   </body>

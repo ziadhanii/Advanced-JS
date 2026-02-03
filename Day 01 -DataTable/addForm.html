@@ -1,9 +1,19 @@
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+    <style>
+      .error {
+        color: red;
+        display: none;
+      }
+      form div {
+        margin-bottom: 10px;
+      }
+    </style>
   </head>
-
   <body>
     <div>
       <h2>Add Employee</h2>
@@ -26,7 +36,7 @@
 
         <div>
           <label>Age</label>
-          <input type="text" id="Age" />
+          <input type="number" id="Age" />
         </div>
 
         <div>
@@ -34,16 +44,16 @@
           <input type="text" id="StartDate" />
         </div>
 
-        <div class="actions">
-          <button type="submit" class="primary">Add</button>
-          <button type="reset" class="secondary">Clear</button>
+        <div>
+          <button type="submit">Add</button>
+          <button type="reset">Clear</button>
         </div>
       </form>
 
       <p id="errorBox" class="error"></p>
     </div>
 
-    <script type="text/javascript">
+    <script>
       var form = document.getElementById("addEmployeeForm");
       var errorBox = document.getElementById("errorBox");
 
@@ -82,6 +92,13 @@
         if (age === "" || isNaN(age)) return showError("Age must be a number");
 
         if (startDate === "") return showError("Start Date is required");
+
+        startDate = Date.parse(startDate);
+        if (isNaN(startDate))
+          return showError("Start Date must be a valid date");
+
+        if (startDate > Date.UTC())
+          return showError("Start Date must be in the past");
 
         var employees = getEmployees();
 

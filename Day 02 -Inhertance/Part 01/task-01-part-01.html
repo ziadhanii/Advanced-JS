@@ -2,26 +2,26 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="wIdth=device-wIdth, initial-scale=1.0" />
     <title>Document</title>
   </head>
   <body>
     <script>
-      function Person(_id = 1, _name = "Empty") {
-        this.ID = _id;
+      function Person(_Id = 1, _name = "") {
+        this.Id = _Id;
         this.Name = _name;
       }
 
-      function Employee(_id, _name, _salary) {
-        Person.call(this, _id, _name);
+      function Employee(_Id, _name, _salary) {
+        Person.call(this, _Id, _name);
         this.Salary = _salary;
       }
 
       Employee.prototype = Object.create(Person.prototype);
       Employee.prototype.constructor = Employee;
 
-      function HREmployee(_id, _name, _salary, _location) {
-        Employee.call(this, _id, _name, _salary);
+      function HREmployee(_Id, _name, _salary, _location) {
+        Employee.call(this, _Id, _name, _salary);
         this.Location = _location;
       }
 
@@ -35,11 +35,11 @@
       console.log(hr instanceof Employee);
       console.log(hr instanceof Person);
 
-      console.log(hr.ID);
+      console.log(hr.Id);
       console.log(hr.Name);
 
-      hr.ID = 99;
-      console.log(hr.ID);
+      hr.Id = 99;
+      console.log(hr.Id);
 
       Person.prototype.Age = 30;
 
