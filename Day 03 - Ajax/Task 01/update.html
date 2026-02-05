@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+  <body>
+    <h2>Update Person</h2>
+
+    <form id="form">
+      Name <input id="Name" /><br /><br />
+      City <input id="City" /><br /><br />
+      Salary <input type="number" id="Salary" /><br /><br />
+      Image URL <input id="PersonalImage" /><br /><br />
+
+      <button type="submit">Update</button>
+    </form>
+
+    <script>
+      var persons = JSON.parse(localStorage.getItem("persons")) || [];
+
+      var i = location.search.split("=")[1];
+
+      var p = persons[i];
+
+      Name.value = p.Name;
+      City.value = p.City;
+      Salary.value = p.Salary;
+      PersonalImage.value = p.PersonalImage;
+      form.onsubmit = function (e) {
+        e.preventDefault();
+
+        persons[i] = {
+          Id: p.Id,
+          Name: Name.value,
+          City: City.value,
+          Salary: Number(Salary.value),
+          PersonalImage: PersonalImage.value,
+        };
+
+        localStorage.setItem("persons", JSON.stringify(persons));
+
+        location.href = "index.html";
+      };
+    </script>
+  </body>
+</html>

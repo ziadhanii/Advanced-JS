@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Add Person</title>
+  </head>
+  <body>
+    <h2>Add Person</h2>
+
+    <form id="form">
+      Name <input id="Name" /><br /><br />
+      City <input id="City" /><br /><br />
+      Salary <input type="number" id="Salary" /><br /><br />
+      Image URL <input id="Image" /><br /><br />
+
+      <button type="submit">Add</button>
+    </form>
+
+    <script>
+      var form = document.getElementById("form");
+
+      var Name = document.getElementById("Name");
+      if (Name.value === "") return showError("Name is required");
+
+      var City = document.getElementById("City");
+      if (City.value === "") return showError("City is required");
+
+      var Salary = document.getElementById("Salary");
+      if (Salary.value === "") return showError("Salary is required");
+      var Image = document.getElementById("Image");
+      if (Image.value === "") return showError("Image URL is required");
+
+      showError = function (msg) {
+        alert(msg);
+      };
+
+      form.onsubmit = function (e) {
+        e.preventDefault();
+
+        var persons = JSON.parse(localStorage.getItem("persons")) || [];
+
+        var newId = persons.length ? persons[persons.length - 1].Id + 1 : 1;
+
+        persons.push({
+          Id: newId,
+          Name: Name.value,
+          City: City.value,
+          Salary: Number(Salary.value),
+          PersonalImage: Image.value,
+        });
+
+        localStorage.setItem("persons", JSON.stringify(persons));
+
+        location.href = "index.html";
+      };
+    </script>
+  </body>
+</html>

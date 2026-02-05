@@ -12,16 +12,50 @@
           throw Error("Abstract class U cant create Account directly");
         }
 
+        if (typeof name !== "string") {
+          throw Error("Name must be string");
+        }
+        if (typeof balance !== "number") {
+          throw Error("Balance must be number");
+        }
+        if (balance < 0) {
+          throw Error("Balance must be positive");
+        }
+
+        if (name === "") {
+          throw Error("Name must not be empty");
+        }
+
+        if (balance === "") {
+          throw Error("Balance must not be empty");
+        }
+
+        if (balance === null) {
+          throw Error("Balance must not be null");
+        }
+
+        if (name === null) {
+          throw Error("Name must not be null");
+        }
+
         this.name = name;
         this.balance = balance;
       }
 
       Account.prototype.credit = function (amount) {
+        if (amount < 0) {
+          console.log("Amount must be positive");
+          return this.balance;
+        }
         this.balance += amount;
         return this.balance;
       };
 
       Account.prototype.debit = function (amount) {
+        if (amount < 0) {
+          console.log("Amount must be positive");
+          return this.balance;
+        }
         if (amount > this.balance) {
           console.log("Debit amount exceeded account balance");
           return this.balance;
@@ -56,6 +90,11 @@
       CheckingAccount.prototype.constructor = CheckingAccount;
 
       CheckingAccount.prototype.credit = function (amount) {
+        if (amount < 0) {
+          console.log("Amount must be positive");
+          return this.balance;
+        }
+
         Account.prototype.credit.call(this, amount);
 
         this.balance -= this.fee;
@@ -64,6 +103,10 @@
       };
 
       CheckingAccount.prototype.debit = function (amount) {
+        if (amount < 0) {
+          console.log("Amount must be positive");
+          return this.balance;
+        }
         if (amount + this.fee > this.balance) {
           console.log("Debit amount exceeded account balance");
           return this.balance;
