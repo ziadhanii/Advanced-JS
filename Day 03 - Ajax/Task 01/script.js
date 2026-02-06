@@ -13,7 +13,7 @@ function Person(id, name, city, salary, image) {
 var persons = JSON.parse(localStorage.getItem("persons")) || [
     new Person(1, "Ziad", "Cairo", 4000, "2.jpg"),
     new Person(2, "Nour", "Alex", 5000, "1.jpg"),
-    new Person(2, "bebo", "Tanta", 6000, "3.jpg")
+    new Person(3, "bebo", "Tanta", 6000, "3.jpg")
 ];
 
 savePersons();
